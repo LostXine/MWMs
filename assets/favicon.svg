@@ -5,7 +5,7 @@
     </clipPath>
   </defs>
   <g clip-path="url(#tile)">
-    <!-- Classic Nyan deep-space background (matches site --ink) -->
+    <!-- Classic Nyan deep-space background (matches site ink color) -->
     <rect width="32" height="32" fill="#18234F" />
 
     <!-- Pixel stars -->

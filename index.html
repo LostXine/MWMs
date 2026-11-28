@@ -69,10 +69,10 @@
           <video src="assets/xarm/hero_a1x_xarm_merged.mp4" poster="assets/xarm/hero_a1x_xarm_merged.jpg"
                  autoplay muted loop playsinline controls preload="metadata"
                  aria-label="A1X pot-to-burner manipulation followed by uncut xArm7 apple pickup and basket placement, with real camera views and Motion Dreamer RGB, motion, and depth predictions"></video>
-          <figcaption><b>xArm7 apple pick and place.</b>
-            <span class="caption-recording">Top: recorded static and wrist views at 1&times; speed.</span>
-            <span class="caption-prediction">Bottom: offline predictions</span> in a 2&times;3 grid: camera views by row, RGB/motion/depth by column.
-            Predictions follow recorded action timestamps and hold between replans; the conditioning panel shows observed RGB only.
+          <figcaption><b>Real-robot rollouts: Galaxea A1X pot placement and xArm7 apple pick and place.</b>
+            <span class="caption-recording">Top: recorded camera views at 1&times; speed.</span>
+            <span class="caption-prediction">Bottom: offline Motion Dreamer predictions</span> of RGB, motion, and depth tiled across views (3&times;3 on A1X, 2&times;3 on xArm7).
+            Predictions follow executed action steps and hold between replans; the conditioning panel shows observed RGB only.
           </figcaption>
         </figure>
 
