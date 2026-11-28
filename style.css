@@ -60,10 +60,39 @@ pre, code { font-family: var(--font-mono); }
 .skip-link:focus { transform: none; }
 
 /* Masthead */
-.hero { padding: 72px 0 40px; text-align: center; background: radial-gradient(ellipse 70% 320px at 50% 0, var(--color-surface-2), transparent), linear-gradient(var(--color-bg-alt), var(--color-bg) 440px); }
-.paper-title { max-width: 900px; margin: 0 auto 24px; font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.08; letter-spacing: -0.045em; font-weight: 700; text-wrap: balance; }
-.title-subject { display: block; margin-top: 0.4em; color: var(--paper-blue); font-size: clamp(1.25rem, 2.3vw, 1.75rem); line-height: 1.25; font-weight: 500; letter-spacing: -0.015em; }
-.authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; margin-bottom: 8px; }
+.hero { padding: 52px 0 40px; text-align: center; background: radial-gradient(ellipse 75% 340px at 50% 0, var(--color-surface-2), transparent), linear-gradient(var(--color-bg-alt), var(--color-bg) 440px); }
+.hero-logo { display: block; width: 64px; height: 64px; margin: 0 auto 20px; border-radius: var(--radius-md); box-shadow: 0 0 0 3px var(--color-surface), 0 0 0 4px var(--color-border), 0 10px 28px rgb(24 35 79 / 12%); cursor: pointer; transition: box-shadow 0.25s ease; }
+.hero-logo:hover { box-shadow: 0 0 0 3px var(--color-surface), 0 0 0 4px var(--paper-periwinkle), 0 14px 32px rgb(24 35 79 / 16%); }
+.hero-logo .nyan-earth { transform-origin: 20px 16px; transition: transform 0.25s ease; }
+.hero-logo .nyan-star { transform-box: fill-box; transform-origin: center; }
+.hero-logo:hover .nyan-earth { animation: nyan-earth-hop 0.48s linear infinite; }
+.hero-logo:hover .nyan-rainbow { animation: nyan-rainbow-wave 0.48s linear infinite; }
+.hero-logo:hover .nyan-star { animation: nyan-star-twinkle 0.96s ease-in-out infinite; }
+.hero-logo:hover .nyan-star.s2 { animation-duration: 0.96s; animation-delay: -0.32s; }
+.hero-logo:hover .nyan-star.s3 { animation-duration: 1.44s; animation-delay: -0.12s; }
+.hero-logo:hover .nyan-star.s4 { animation-duration: 1.44s; animation-delay: -0.6s; }
+.hero-logo:hover .nyan-star.s5 { animation-duration: 1.92s; animation-delay: -0.24s; }
+@keyframes nyan-earth-hop {
+  0% { transform: translateY(0); animation-timing-function: ease-out; }
+  25% { transform: translateY(-1.25px); animation-timing-function: ease-in; }
+  50% { transform: translateY(0); animation-timing-function: ease-out; }
+  75% { transform: translateY(0.75px); animation-timing-function: ease-in; }
+  100% { transform: translateY(0); }
+}
+@keyframes nyan-rainbow-wave {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-12px); }
+}
+@keyframes nyan-star-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(0.75); }
+}
+.paper-title { max-width: 900px; margin: 0 auto 22px; font-size: clamp(2.15rem, 5.2vw, 3.85rem); line-height: 1.06; letter-spacing: -0.045em; font-weight: 700; text-wrap: balance; }
+.title-main { display: block; }
+.title-accent { background: linear-gradient(120deg, var(--color-rgb) 0%, var(--paper-blue) 52%, var(--color-depth) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.title-subject { display: flex; align-items: center; justify-content: center; gap: 0.65em; margin-top: 0.38em; color: var(--paper-blue); font-family: var(--font-serif); font-style: italic; font-size: clamp(1.35rem, 2.5vw, 1.9rem); line-height: 1.25; font-weight: 400; letter-spacing: 0.005em; }
+.title-subject::before, .title-subject::after { content: ''; width: clamp(1.5rem, 4vw, 2.75rem); height: 1px; background: var(--paper-periwinkle); flex-shrink: 0; }
+.authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; margin-bottom: 6px; font-size: 1.02rem; }
 .author a { font-weight: 500; text-decoration-color: var(--paper-periwinkle); }
 .affiliations { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 28px; }
 .affiliations.meta { font-size: 0.75rem; margin: 24px 0 20px; }
@@ -480,7 +509,8 @@ figure figcaption b, figure figcaption strong { color: var(--ink); }
 }
 @media (max-width: 760px) {
   .container { padding-inline: 20px; }
-  .hero { padding: 48px 0 28px; }
+  .hero { padding: 36px 0 28px; }
+  .hero-logo { width: 56px; height: 56px; margin-bottom: 14px; }
   .hero-tldr { padding: 16px; text-align: left; }
   .hero-tldr br { display: none; }
   .section { padding: 48px 0; }

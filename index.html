@@ -36,8 +36,52 @@
   <header class="hero" id="top">
     <div class="container">
 
+      <svg class="hero-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64" shape-rendering="crispEdges" aria-hidden="true">
+        <defs>
+          <clipPath id="hero-logo-tile">
+            <rect width="32" height="32" rx="6" />
+          </clipPath>
+          <clipPath id="hero-rainbow-clip">
+            <rect x="0" y="0" width="20" height="32" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#hero-logo-tile)">
+          <!-- Fixed deep-space background & twinkling stars -->
+          <rect width="32" height="32" fill="#18234F" />
+          <path class="nyan-star s1" fill="#FFFFFF" d="M5 3h1v1H5z M4 4h3v1H4z M5 5h1v1H5z" opacity="0.9" />
+          <rect class="nyan-star s2" x="12" y="4" width="1" height="1" fill="#A9C4EC" />
+          <rect class="nyan-star s3" x="27" y="4" width="2" height="2" fill="#FFD32A" />
+          <path class="nyan-star s4" fill="#A9C4EC" d="M8 26h1v1H8z M7 27h3v1H7z M8 28h1v1H8z" />
+          <rect class="nyan-star s5" x="28" y="27" width="1" height="1" fill="#FFFFFF" opacity="0.8" />
+
+          <!-- Stepped HSV rainbow motion trail (scrolls smoothly on hover) -->
+          <g clip-path="url(#hero-rainbow-clip)">
+            <g class="nyan-rainbow">
+              <path fill="#FF4757" d="M0 10h6v2H0z M6 11h6v2H6z M12 10h6v2h-6z M18 11h6v2h-6z M24 10h6v2h-6z M30 11h2v2h-2z" />
+              <path fill="#FF9F1A" d="M0 12h6v2H0z M6 13h6v2H6z M12 12h6v2h-6z M18 13h6v2h-6z M24 12h6v2h-6z M30 13h2v2h-2z" />
+              <path fill="#FFD32A" d="M0 14h6v2H0z M6 15h6v2H6z M12 14h6v2h-6z M18 15h6v2h-6z M24 14h6v2h-6z M30 15h2v2h-2z" />
+              <path fill="#2ED573" d="M0 16h6v2H0z M6 17h6v2H6z M12 16h6v2h-6z M18 17h6v2h-6z M24 16h6v2h-6z M30 17h2v2h-2z" />
+              <path fill="#1E90FF" d="M0 18h6v2H0z M6 19h6v2H6z M12 18h6v2h-6z M18 19h6v2h-6z M24 18h6v2h-6z M30 19h2v2h-2z" />
+              <path fill="#A55EEA" d="M0 20h6v2H0z M6 21h6v2H6z M12 20h6v2h-6z M18 21h6v2h-6z M24 20h6v2h-6z M30 21h2v2h-2z" />
+            </g>
+          </g>
+
+          <!-- Pixel Earth (hops & pitches on hover) -->
+          <g class="nyan-earth">
+            <path fill="#2F5DA8" d="M17 7h7v1h2v1h1v1h1v1h1v2h1v7h-1v2h-1v1h-1v1h-1v1h-2v1h-7v-1h-2v-1h-1v-1h-1v-1h-1v-2h-1v-7h1v-2h1v-1h1V9h1V8h2z" />
+            <path fill="#4A9FD8" d="M17 7h5v2h-5z M15 8h6v3h-6z M13 10h5v3h-5z M12 12h3v3h-3z" />
+            <path fill="#1E3F7A" d="M27 17h2v3h-2z M25 20h3v2h-3z M23 22h4v2h-4z M17 24h7v1h-7z" />
+            <path fill="#34D399" d="M13 11h3v2h1v2h-1v2h-2v2h1v3h-2v-1h-1v-4h-1v-4h2z M20 8h4v1h2v2h2v4h-2v1h-2v2h-1v3h-2v-2h-1v-3h2v-2h-1v-3h-1z M25 20h2v2h-2v1h-1v-2h1z" />
+            <path fill="#6EE7B7" d="M21 9h2v1h-2z M14 12h1v2h-1z" />
+            <rect x="16" y="9" width="2" height="1" fill="#FFFFFF" opacity="0.75" />
+            <rect x="15" y="10" width="1" height="1" fill="#FFFFFF" opacity="0.55" />
+          </g>
+        </g>
+      </svg>
+
       <h1 class="paper-title">
-        Motion World Models <span class="title-subject">for Robot Control</span>
+        <span class="title-main"><span class="title-accent">Motion</span> World Models</span>
+        <span class="title-subject">for Robot Control</span>
       </h1>
 
       <!-- Authors -->
