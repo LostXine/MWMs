@@ -3,7 +3,7 @@
 **[Xiang Li](https://xxli.me/), [Yichi Zhang](https://scholar.google.com/citations?user=HOCyXzsAAAAJ&hl), [Kanchana Ranasinghe](https://kahnchana.github.io/), [Ryan Burgert](https://ryanndagreat.github.io/), [Michael S. Ryoo](http://michaelryoo.com/)**  
 Stony Brook University
 
-[![Real-robot rollouts: Galaxea A1X pot placement and xArm7 apple pick and place](assets/xarm/hero_a1x_xarm_merged.jpg)](https://lostxine.github.io/MWMs/assets/xarm/hero_a1x_xarm_merged.mp4)
+[![Real-robot rollouts: Galaxea A1X pot placement and xArm7 apple pick and place](https://lostxine.github.io/MWMs/assets/xarm/hero_a1x_xarm_merged.jpg)](https://lostxine.github.io/MWMs/assets/xarm/hero_a1x_xarm_merged.mp4)
 
 *Click the preview above to watch the real-robot rollout video (Galaxea A1X pot placement and xArm7 apple pick-and-place): recorded camera views at 1× speed (top) and offline Motion Dreamer predictions of RGB, motion, and depth tiled across views (bottom).*
 
