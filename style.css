@@ -1,5 +1,4 @@
 /* Motion World Models — shared visual system.
-   Palette source: CVPR27_Motion_World_Models/paper_theme.tex.
    Scientific images, motion encodings, and video colors stay native. */
 :root {
   --paper-blue: #2F5DA8;
@@ -94,8 +93,12 @@ pre, code { font-family: var(--font-mono); }
 .title-subject::before, .title-subject::after { content: ''; width: clamp(1.5rem, 4vw, 2.75rem); height: 1px; background: var(--paper-periwinkle); flex-shrink: 0; }
 .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; margin-bottom: 6px; font-size: 1.02rem; }
 .author a { font-weight: 500; text-decoration-color: var(--paper-periwinkle); }
-.affiliations { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 28px; }
+.affiliations { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 18px; }
 .affiliations.meta { font-size: 0.75rem; margin: 24px 0 20px; }
+.hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+.hero-link { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: var(--ink); color: var(--color-surface); font-size: 0.875rem; font-weight: 500; box-shadow: var(--shadow-sm); transition: background var(--transition), transform var(--transition), box-shadow var(--transition); }
+.hero-link:hover { background: var(--paper-blue-dark); color: var(--color-surface); text-decoration: none; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.hero-link i { font-size: 1rem; }
 .hero-tldr { max-width: 840px; margin: 28px auto 36px; padding: 18px 24px; background: var(--color-bg); border: 1px solid var(--color-border); border-inline-start: 3px solid var(--paper-periwinkle); border-radius: var(--radius-md); text-align: left; font-size: 1rem; line-height: 1.75; text-wrap: pretty; }
 .hero-tldr strong { color: var(--paper-blue-dark); }
 
