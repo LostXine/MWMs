@@ -13,14 +13,15 @@ Official implementation of **Motion World Models for Robot Control**, covering t
 **Motion Dreamer** (Stage 1 multimodal video world model) and **Action Expert** (Stage 2 closed-loop policy,
 MWMs / MWMs-Plus).
 
-This code fine-tunes [Wan2.2-TI2V-5B](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B) with LoRA into video world models
-for robot manipulation. Given initial RGB observations and a language instruction, the model generates a 17-frame video:
-the initial frame followed by 16 predicted frames, each arranged as a grid of RGB, optical flow and depth cells.
-Only frame 0 is supplied as visual conditioning: its RGB cells contain the initial observations, and its flow and
-depth cells are black.
+## Training Pipeline
 
-The CALVIN grid places the static and gripper camera views in separate rows. The columns contain RGB, RAFT optical
-flow encoded as HSV, and simulator depth. The action policy uses features from the video model to predict actions.
+![Two-stage MWM training pipeline](https://lostxine.github.io/MWMs/assets/figures/method_overview.png)
+
+MWMs are trained in two stages while keeping the base [Wan2.2-TI2V-5B](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B) DiT, VAE, and text encoder frozen:
+
+- **Stage 1 — Multimodal Video Adaptation (Motion Dreamer):** Fine-tunes the DiT with LoRA via latent flow matching on view-tiled clips that jointly pack camera views with RGB, dense pixel motion (HSV optical flow), and relative depth, conditioned on frame-0 RGB only.
+- **Stage 2 — Joint Policy Training (MWMs / MWMs-Plus):** Jointly updates the transformer **Action Expert** and the Stage 1 LoRA on demonstrated action chunks (256 uniform bins per action dimension) with cross-entropy loss and EMA over both modules. **MWMs-Plus** additionally expands the LoRA rank (preserving the initial Stage 1 output), adds Fourier state encodings, resamples future latent noise during training, and adds a symmetric KL consistency loss over paired shifted views.
+- **Control-time inference:** Runs one DiT forward pass to extract internal features and directly decodes an action chunk — no video frames are decoded.
 
 ## Install
 
