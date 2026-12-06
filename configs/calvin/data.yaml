@@ -1,0 +1,10 @@
+# Settings of the reported CALVIN data for scripts/calvin/00_prepare_data.py --config (raw split -> final H5).
+# Full preparation of task_ABC_D (--min_frames default 30 is the reported value):
+#   python scripts/calvin/00_prepare_data.py --config configs/calvin/data.yaml \
+#       --src data/calvin/task_ABC_D/training --out_dir data/calvin/task_ABC_D_h5      # language + no-language files
+#   python scripts/calvin/00_prepare_data.py --config configs/calvin/data.yaml \
+#       --src data/calvin/task_ABC_D/validation --out_dir data/calvin/task_ABC_D_h5 --mode lang
+size: 128
+horizon: 8
+batch_size: 256  # RAFT output depends slightly on batch composition; the reported runs used 256
+gpus: "0,1"

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mwm"
+version = "0.1.0"
+description = "Motion World Models for Robot Control: CALVIN video world-model and policy training with Wan2.2-TI2V-5B LoRA."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+  { name = "Xiang Li" },
+  { name = "Yichi Zhang" },
+  { name = "Kanchana Ranasinghe" },
+  { name = "Ryan Burgert" },
+  { name = "Michael S. Ryoo" },
+]
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.4",
+  "torchvision",
+  "accelerate",
+  "peft",
+  "transformers",
+  "ftfy",
+  "regex",
+  "safetensors",
+  "einops",
+  "numpy",
+  "h5py",
+  "opencv-python-headless",
+  "pyyaml",
+  "tqdm",
+  "huggingface_hub>=0.34",  # provides the `hf` CLI used in the README
+]
+
+[project.optional-dependencies]
+# CALVIN simulator for the closed-loop policy benchmark (calvin_env and calvin_models come from --calvin_root)
+calvin = ["pybullet", "hydra-core", "omegaconf", "gym", "numpy-quaternion", "scipy", "gitpython"]
+dev = ["pytest"]
+
+[project.urls]
+Homepage = "https://lostxine.github.io/MWMs/"
+Repository = "https://github.com/LostXine/MWMs"
+
+[tool.setuptools.packages.find]
+include = ["mwm*"]

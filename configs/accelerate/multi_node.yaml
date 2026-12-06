@@ -1,0 +1,15 @@
+# Several machines, one process per GPU, bf16 autocast. The reported CALVIN run used 3 machines x 4 GPUs.
+# Use the same file on every machine and only change machine_rank (0 on the main machine), or pass
+#   accelerate launch --config_file configs/accelerate/multi_node.yaml --machine_rank $MACHINE_RANK \
+#       --main_process_ip $MAIN_PROCESS_IP ...
+compute_environment: LOCAL_MACHINE
+distributed_type: MULTI_GPU
+mixed_precision: bf16
+num_machines: 3
+num_processes: 12            # total over all machines
+machine_rank: 0              # MACHINE_RANK: 0, 1, 2
+main_process_ip: 192.0.2.1    # MAIN_PROCESS_IP: replace with the address of rank 0
+main_process_port: 29500
+rdzv_backend: static
+same_network: true
+use_cpu: false
