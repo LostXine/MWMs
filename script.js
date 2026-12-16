@@ -2,6 +2,32 @@
    Research Project Page — script.js
    ============================================================ */
 
+// Keep hover playback brief when the OS requests reduced motion.
+(function () {
+  const logo = document.querySelector('.hero-logo');
+  if (!logo) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let timer;
+  function playOnce() {
+    clearTimeout(timer);
+    logo.classList.add('is-playing');
+    timer = setTimeout(() => logo.classList.remove('is-playing'), 1920);
+  }
+  logo.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'touch') return;
+    if (reduced.matches) playOnce();
+    else logo.classList.add('is-hovered');
+  });
+  function leave(event) {
+    if (event.pointerType === 'touch') return;
+    clearTimeout(timer);
+    logo.classList.remove('is-hovered', 'is-playing');
+  }
+  logo.addEventListener('pointerleave', leave);
+  logo.addEventListener('pointercancel', leave);
+  logo.addEventListener('click', playOnce);
+})();
+
 // ---------- HSV Explorer ----------
 (function () {
   // ── Configure samples here ────────────────────────────────────────────────

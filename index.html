@@ -36,48 +36,50 @@
   <header class="hero" id="top">
     <div class="container">
 
-      <svg class="hero-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64" shape-rendering="crispEdges" aria-hidden="true">
-        <defs>
-          <clipPath id="hero-logo-tile">
-            <rect width="32" height="32" rx="6" />
-          </clipPath>
-          <clipPath id="hero-rainbow-clip">
-            <rect x="0" y="0" width="20" height="32" />
-          </clipPath>
-        </defs>
-        <g clip-path="url(#hero-logo-tile)">
-          <!-- Fixed deep-space background & twinkling stars -->
-          <rect width="32" height="32" fill="#18234F" />
-          <path class="nyan-star s1" fill="#FFFFFF" d="M5 3h1v1H5z M4 4h3v1H4z M5 5h1v1H5z" opacity="0.9" />
-          <rect class="nyan-star s2" x="12" y="4" width="1" height="1" fill="#A9C4EC" />
-          <rect class="nyan-star s3" x="27" y="4" width="2" height="2" fill="#FFD32A" />
-          <path class="nyan-star s4" fill="#A9C4EC" d="M8 26h1v1H8z M7 27h3v1H7z M8 28h1v1H8z" />
-          <rect class="nyan-star s5" x="28" y="27" width="1" height="1" fill="#FFFFFF" opacity="0.8" />
+      <button type="button" class="hero-logo" aria-label="Play logo animation" title="Play logo animation">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64" shape-rendering="crispEdges" aria-hidden="true">
+          <defs>
+            <clipPath id="hero-logo-tile">
+              <rect width="32" height="32" rx="6" />
+            </clipPath>
+            <clipPath id="hero-rainbow-clip">
+              <rect x="0" y="0" width="20" height="32" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#hero-logo-tile)">
+            <!-- Fixed deep-space background & twinkling stars -->
+            <rect width="32" height="32" fill="#18234F" />
+            <path class="nyan-star s1" fill="#FFFFFF" d="M5 3h1v1H5z M4 4h3v1H4z M5 5h1v1H5z" opacity="0.9" />
+            <rect class="nyan-star s2" x="12" y="4" width="1" height="1" fill="#A9C4EC" />
+            <rect class="nyan-star s3" x="27" y="4" width="2" height="2" fill="#FFD32A" />
+            <path class="nyan-star s4" fill="#A9C4EC" d="M8 26h1v1H8z M7 27h3v1H7z M8 28h1v1H8z" />
+            <rect class="nyan-star s5" x="28" y="27" width="1" height="1" fill="#FFFFFF" opacity="0.8" />
 
-          <!-- Stepped HSV rainbow motion trail (scrolls smoothly on hover) -->
-          <g clip-path="url(#hero-rainbow-clip)">
-            <g class="nyan-rainbow">
-              <path fill="#FF4757" d="M0 10h6v2H0z M6 11h6v2H6z M12 10h6v2h-6z M18 11h6v2h-6z M24 10h6v2h-6z M30 11h2v2h-2z" />
-              <path fill="#FF9F1A" d="M0 12h6v2H0z M6 13h6v2H6z M12 12h6v2h-6z M18 13h6v2h-6z M24 12h6v2h-6z M30 13h2v2h-2z" />
-              <path fill="#FFD32A" d="M0 14h6v2H0z M6 15h6v2H6z M12 14h6v2h-6z M18 15h6v2h-6z M24 14h6v2h-6z M30 15h2v2h-2z" />
-              <path fill="#2ED573" d="M0 16h6v2H0z M6 17h6v2H6z M12 16h6v2h-6z M18 17h6v2h-6z M24 16h6v2h-6z M30 17h2v2h-2z" />
-              <path fill="#1E90FF" d="M0 18h6v2H0z M6 19h6v2H6z M12 18h6v2h-6z M18 19h6v2h-6z M24 18h6v2h-6z M30 19h2v2h-2z" />
-              <path fill="#A55EEA" d="M0 20h6v2H0z M6 21h6v2H6z M12 20h6v2h-6z M18 21h6v2h-6z M24 20h6v2h-6z M30 21h2v2h-2z" />
+            <!-- Stepped HSV rainbow motion trail (scrolls during playback) -->
+            <g clip-path="url(#hero-rainbow-clip)">
+              <g class="nyan-rainbow">
+                <path fill="#FF4757" d="M0 10h6v2H0z M6 11h6v2H6z M12 10h6v2h-6z M18 11h6v2h-6z M24 10h6v2h-6z M30 11h2v2h-2z" />
+                <path fill="#FF9F1A" d="M0 12h6v2H0z M6 13h6v2H6z M12 12h6v2h-6z M18 13h6v2h-6z M24 12h6v2h-6z M30 13h2v2h-2z" />
+                <path fill="#FFD32A" d="M0 14h6v2H0z M6 15h6v2H6z M12 14h6v2h-6z M18 15h6v2h-6z M24 14h6v2h-6z M30 15h2v2h-2z" />
+                <path fill="#2ED573" d="M0 16h6v2H0z M6 17h6v2H6z M12 16h6v2h-6z M18 17h6v2h-6z M24 16h6v2h-6z M30 17h2v2h-2z" />
+                <path fill="#1E90FF" d="M0 18h6v2H0z M6 19h6v2H6z M12 18h6v2h-6z M18 19h6v2h-6z M24 18h6v2h-6z M30 19h2v2h-2z" />
+                <path fill="#A55EEA" d="M0 20h6v2H0z M6 21h6v2H6z M12 20h6v2h-6z M18 21h6v2h-6z M24 20h6v2h-6z M30 21h2v2h-2z" />
+              </g>
+            </g>
+
+            <!-- Pixel Earth (hops & pitches on hover) -->
+            <g class="nyan-earth">
+              <path fill="#2F5DA8" d="M17 7h7v1h2v1h1v1h1v1h1v2h1v7h-1v2h-1v1h-1v1h-1v1h-2v1h-7v-1h-2v-1h-1v-1h-1v-1h-1v-2h-1v-7h1v-2h1v-1h1V9h1V8h2z" />
+              <path fill="#4A9FD8" d="M17 7h5v2h-5z M15 8h6v3h-6z M13 10h5v3h-5z M12 12h3v3h-3z" />
+              <path fill="#1E3F7A" d="M27 17h2v3h-2z M25 20h3v2h-3z M23 22h4v2h-4z M17 24h7v1h-7z" />
+              <path fill="#34D399" d="M13 11h3v2h1v2h-1v2h-2v2h1v3h-2v-1h-1v-4h-1v-4h2z M20 8h4v1h2v2h2v4h-2v1h-2v2h-1v3h-2v-2h-1v-3h2v-2h-1v-3h-1z M25 20h2v2h-2v1h-1v-2h1z" />
+              <path fill="#6EE7B7" d="M21 9h2v1h-2z M14 12h1v2h-1z" />
+              <rect x="16" y="9" width="2" height="1" fill="#FFFFFF" opacity="0.75" />
+              <rect x="15" y="10" width="1" height="1" fill="#FFFFFF" opacity="0.55" />
             </g>
           </g>
-
-          <!-- Pixel Earth (hops & pitches on hover) -->
-          <g class="nyan-earth">
-            <path fill="#2F5DA8" d="M17 7h7v1h2v1h1v1h1v1h1v2h1v7h-1v2h-1v1h-1v1h-1v1h-2v1h-7v-1h-2v-1h-1v-1h-1v-1h-1v-2h-1v-7h1v-2h1v-1h1V9h1V8h2z" />
-            <path fill="#4A9FD8" d="M17 7h5v2h-5z M15 8h6v3h-6z M13 10h5v3h-5z M12 12h3v3h-3z" />
-            <path fill="#1E3F7A" d="M27 17h2v3h-2z M25 20h3v2h-3z M23 22h4v2h-4z M17 24h7v1h-7z" />
-            <path fill="#34D399" d="M13 11h3v2h1v2h-1v2h-2v2h1v3h-2v-1h-1v-4h-1v-4h2z M20 8h4v1h2v2h2v4h-2v1h-2v2h-1v3h-2v-2h-1v-3h2v-2h-1v-3h-1z M25 20h2v2h-2v1h-1v-2h1z" />
-            <path fill="#6EE7B7" d="M21 9h2v1h-2z M14 12h1v2h-1z" />
-            <rect x="16" y="9" width="2" height="1" fill="#FFFFFF" opacity="0.75" />
-            <rect x="15" y="10" width="1" height="1" fill="#FFFFFF" opacity="0.55" />
-          </g>
-        </g>
-      </svg>
+        </svg>
+      </button>
 
       <h1 class="paper-title">
         <span class="title-main"><span class="title-accent">Motion</span> World Models</span>
@@ -624,25 +626,49 @@
 
         <div class="table-card">
           <div class="table-scroll">
-            <table class="results-table compact">
+            <table class="results-table compact" id="inference-cost" aria-describedby="inference-note">
               <caption>Table 4. Inference cost on one RTX 5090</caption>
-              <thead><tr><th>Method</th><th>Executed actions</th><th>ms / plan &darr;</th><th>ms / action &darr;</th><th>Peak GPU memory (GiB)</th></tr></thead>
+              <thead>
+                <tr>
+                  <th class="m" scope="col" rowspan="2">Method</th>
+                  <th scope="col" rowspan="2">Executed<br>actions</th>
+                  <th scope="colgroup" colspan="2">Eager</th>
+                  <th scope="colgroup" colspan="2">CUDA graph</th>
+                  <th scope="col" rowspan="2">Peak GPU<br>memory (GiB)</th>
+                </tr>
+                <tr>
+                  <th scope="col">ms / plan &darr;</th><th scope="col">ms / action &darr;</th>
+                  <th scope="col">ms / plan &darr;</th><th scope="col">ms / action &darr;</th>
+                </tr>
+              </thead>
               <tbody>
-                <tr class="group-head"><td colspan="5">Text features cached per instruction</td></tr>
-                <tr class="ours plus"><td class="m">MWMs-Plus</td><td>12</td><td>97.0</td><td class="r1">8.1</td><td>10.85</td></tr>
-                <tr><td class="m">VPP<a href="#ref6" class="cite-tag">[6]</a></td><td>10</td><td>96.4</td><td>10.5</td><td>5.56</td></tr>
-                <tr class="group-head"><td colspan="5">Text encoded at every plan</td></tr>
-                <tr class="ours plus"><td class="m">MWMs-Plus</td><td>12</td><td>136.5</td><td>11.4</td><td>21.43</td></tr>
-                <tr><td class="m">VPP<a href="#ref6" class="cite-tag">[6]</a></td><td>10</td><td>104.2</td><td>11.2</td><td>5.56</td></tr>
-                <tr><td class="m">FLOWER<a href="#ref8" class="cite-tag">[8]</a></td><td>10</td><td>156.4</td><td>16.8</td><td>3.76</td></tr>
-                <tr><td class="m">AVA-VLA<a href="#ref9" class="cite-tag">[9]</a></td><td>8</td><td>147.2</td><td>18.5</td><td>14.85</td></tr>
-                <tr><td class="m">GeomVLA<a href="#ref15" class="cite-tag">[15]</a></td><td>10</td><td>310.6</td><td>31.1</td><td>5.68</td></tr>
+                <tr class="group-head"><td colspan="7">Text features cached per instruction</td></tr>
+                <tr class="ours"><td class="m">MWMs</td><td>12</td><td data-label="Eager ms/plan">92.48</td><td data-label="Eager ms/action">7.71</td><td data-label="Graph ms/plan">54.17</td><td data-label="Graph ms/action" class="r1">4.52</td><td>10.40</td></tr>
+                <tr><td class="m">DAWN <a href="#ref1" class="cite-tag">[1]</a></td><td>10</td><td data-label="Eager ms/plan">817.18</td><td data-label="Eager ms/action">81.72</td><td data-label="Graph ms/plan">250.33</td><td data-label="Graph ms/action">25.03</td><td>4.33</td></tr>
+                <tr><td class="m">VPP <a href="#ref6" class="cite-tag">[6]</a></td><td>10</td><td data-label="Eager ms/plan">98.79</td><td data-label="Eager ms/action">11.09</td><td data-label="Graph ms/plan">&mdash;</td><td data-label="Graph ms/action">&mdash;</td><td>4.99</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="group-head"><td colspan="7">Text encoded at every plan</td></tr>
+                <tr class="ours"><td class="m">MWMs</td><td>12</td><td data-label="Eager ms/plan">134.95</td><td data-label="Eager ms/action">11.25</td><td data-label="Graph ms/plan">95.03</td><td data-label="Graph ms/action" class="r1">7.93</td><td>20.99</td></tr>
+                <tr><td class="m">DAWN <a href="#ref1" class="cite-tag">[1]</a></td><td>10</td><td data-label="Eager ms/plan">804.07</td><td data-label="Eager ms/action">80.41</td><td data-label="Graph ms/plan">256.92</td><td data-label="Graph ms/action">25.69</td><td>4.76</td></tr>
+                <tr><td class="m">VPP <a href="#ref6" class="cite-tag">[6]</a></td><td>10</td><td data-label="Eager ms/plan">110.62</td><td data-label="Eager ms/action">12.09</td><td data-label="Graph ms/plan">&mdash;</td><td data-label="Graph ms/action">&mdash;</td><td>5.56</td></tr>
+                <tr><td class="m">FLOWER <a href="#ref8" class="cite-tag">[8]</a></td><td>10</td><td data-label="Eager ms/plan">114.81</td><td data-label="Eager ms/action">12.60</td><td data-label="Graph ms/plan">&mdash;</td><td data-label="Graph ms/action">&mdash;</td><td>3.74</td></tr>
+                <tr><td class="m">Xiaomi-Robotics-0 <a href="#ref10" class="cite-tag">[10]</a></td><td>10</td><td data-label="Eager ms/plan">133.10</td><td data-label="Eager ms/action">13.32</td><td data-label="Graph ms/plan">&mdash;</td><td data-label="Graph ms/action">&mdash;</td><td>8.89</td></tr>
+                <tr><td class="m">AVA-VLA <a href="#ref9" class="cite-tag">[9]</a></td><td>8</td><td data-label="Eager ms/plan">122.15</td><td data-label="Eager ms/action">15.29</td><td data-label="Graph ms/plan">&mdash;</td><td data-label="Graph ms/action">&mdash;</td><td>14.83</td></tr>
+                <tr><td class="m">VLA-Adapter-Pro <a href="#ref13" class="cite-tag">[13]</a></td><td>10</td><td data-label="Eager ms/plan">88.82</td><td data-label="Eager ms/action">26.66</td><td data-label="Graph ms/plan">&mdash;</td><td data-label="Graph ms/action">&mdash;</td><td>3.54</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="table-note">
-            One DiT pass per plan, with no video decoding. Timings use synthetic CALVIN-shaped inputs after warm-up.
-          </p>
+          <div class="table-note" id="inference-note">
+            <p>We timed synthetic CALVIN inputs after warm-up. MWMs makes one DiT pass per plan without decoding video.
+              Each plan predicts 17 actions, of which the policy executes 12. VLA-Adapter-Pro makes three queries per 10 actions.
+              Dashes mark unavailable measurements.</p>
+            <p>Peak memory is the maximum allocated by PyTorch in the model process across the reported modes.
+              For cached memory measurements, only the instruction embeddings stay on the GPU from the text pipeline.
+              MWMs and DAWN latency was measured separately with the text encoder loaded but idle in cached mode.</p>
+            <p>DAWN timings measure the architecture with pretrained backbones and newly initialized task weights.
+              We used diffusion-predicted motion, skipped RAFT during inference and added CUDA graph support for this benchmark.</p>
+          </div>
         </div>
         <!-- Real-world control results are temporarily withheld. -->
         <template id="realworld-control-hidden">
@@ -913,6 +939,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=logo-hover-2"></script>
 </body>
 </html>
