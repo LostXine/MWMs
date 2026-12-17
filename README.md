@@ -69,7 +69,10 @@ hf download Wan-AI/Wan2.2-TI2V-5B --local-dir models/Wan-AI/Wan2.2-TI2V-5B
 
 ### Inference speed
 
-On a single NVIDIA RTX 5090 (17-step action chunk, executing 12 actions per plan):
+We measured **MWMs-Plus** on an idle RTX 5090 with PyTorch 2.12.1+cu130 on November 8, 2026.
+That benchmark used synthetic CALVIN observations, three warm-up plans and two repeats of
+30 measured plans (17 predicted actions, 12 used per plan). The [release benchmark](#policy-inference-latency)
+covers live text encoding only and uses a longer measurement schedule.
 
 - **Cached text embeddings:** 97.0 ms/plan (**8.1 ms/action**, ~123 Hz effective action rate), 10.85 GiB peak GPU memory.
 - **Live text encoding at every plan:** 136.5 ms/plan (**11.4 ms/action**, ~88 Hz effective action rate), 21.43 GiB peak GPU memory.
@@ -172,6 +175,65 @@ The historical CALVIN order is available through `--legacy_calvin_normalization`
 > evaluating the same MWMs-Plus checkpoint (1,000 chains, `execute_steps=12`) reproduces `4.743` on an NVIDIA RTX A5000
 > and yields `4.721` on an RTX 5090 (`-0.022`, within the `0.025` standard error, with 907/1,000 chains matching exactly).
 
+## Policy inference latency
+
+Run the live-text benchmark from the repository root with the core installation,
+the Wan2.2-TI2V-5B weights (including T5 and its tokenizer) and the policy checkpoints
+listed above. We recommend one idle GPU with at least 24 GB for the policy and T5. No CALVIN simulator,
+dataset or text cache is required.
+
+```bash
+(
+unset CUBLAS_WORKSPACE_CONFIG
+export OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES=0
+python -m mwm.policy.latency --checkpoint models/MWMs-CALVIN/mwms_calvin.safetensors --legacy_calvin_normalization --output outputs/base.json
+python -m mwm.policy.latency --checkpoint models/MWMs-CALVIN/mwms_plus_calvin.safetensors --legacy_calvin_normalization --output outputs/plus.json
+)
+```
+
+Eager execution is the default. Add `--cuda_graph` to either command for CUDA graph replay.
+For example, run MWMs-Plus with the same thread and GPU settings.
+
+```bash
+env -u CUBLAS_WORKSPACE_CONFIG OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES=0 \
+  python -m mwm.policy.latency --checkpoint models/MWMs-CALVIN/mwms_plus_calvin.safetensors \
+  --legacy_calvin_normalization --cuda_graph --output outputs/plus_graph.json
+```
+
+Graph mode captures VAE encoding, DiT feature extraction and action prediction once.
+Every plan still runs image preprocessing and live T5 encoding, copies fresh inputs
+into fixed buffers and returns actions to the CPU. These steps count toward plan latency.
+Both modes keep VAE scaling constants and DiT rotary frequencies on the GPU.
+Before timing, each checks all 17 predicted actions against the original eager policy for
+two observations with different instructions. Capture or parity failures stop the run.
+Peak allocated and reserved GPU memory include setup and validation. JSON labels the two modes
+`eager_live` and `graph_live`.
+
+The commands use the original normalization for the released checkpoints. Omit
+`--legacy_calvin_normalization` for policies trained with the current default. The
+closed-loop evaluator uses cached instructions and deterministic kernels, so its timing differs.
+
+Use `--model_root` to specify the directory containing `Wan-AI/`. Omit `--output` for
+a console summary only. The summary includes peak PyTorch GPU allocation during
+warm-up and timing, including resident weights, plus hashes for the policy checkpoint
+and Python source files. The optional JSON file must be new and includes raw
+`step_ms[trial][cycle][step]` values. For a short functionality check, use
+`--trials 1 --warmup 1 --cycles 2` with a separate output file.
+
+Each of two trials repeats the same seeded synthetic observations at batch size one.
+After 20 warm-up cycles, we record 100 cycles per trial. Each cycle starts with an
+empty queue. The first call encodes the instruction, predicts 17 actions and returns
+the first. The next 11 calls consume queued actions before replanning. We synchronize
+CUDA before and after each call and measure wall time, including input preprocessing
+and action transfer to the CPU. Model loading, observation generation, networking
+and robot motion are outside the timer.
+
+**Plan latency** is the first call in each cycle. The summary reports its mean,
+median, nearest-rank 95th percentile and maximum across 200 plans. **Mean action
+time** averages all 2,400 calls, including queue reads. Use plan latency to estimate
+the wait for a fresh prediction. GPU model, software versions and competing workloads
+can change these timings.
+
 ## Repository layout
 
 ```
@@ -188,7 +250,7 @@ mwm/
   data/                               modalities (flow/depth), grid, CALVIN windows, text caches
   tasks.py                            shared video task sources, flags and per-rank H5 helpers
   train.py  generate.py               Training and optional video generation CLIs (python -m mwm.<name> --help)
-  policy/                             CALVIN action policy: backbone features, head, data, train, agent, evaluate
+  policy/                             CALVIN action policy: backbone features, head, data, train, agent, evaluate, latency
 scripts/calvin/                       00 data, 01 text, 02 world-model training, optional 03 video generation, 04-05 policy
 docs/                                 CALVIN data, policy, and evaluation integrity
 tests/                                CPU-only tests

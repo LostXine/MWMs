@@ -43,15 +43,21 @@ class PolicyAgent:
     def reset(self) -> None:
         self.queue.clear()
 
+    def _context(self, instruction: str) -> torch.Tensor:
+        return self.contexts[instruction].unsqueeze(0)
+
     @torch.no_grad()
     def plan(self, obs: dict, instruction: str) -> np.ndarray:
         """Predicted chunk [chunk, 7] for the current observation (depth is never read)."""
         rgb = obs["rgb_obs"]
         panel = build_panel(to_cell(rgb["rgb_static"]), to_cell(rgb["rgb_gripper"])).unsqueeze(0)
-        context = self.contexts[instruction].unsqueeze(0)
-        features = self.backbone(self.backbone.encode(panel), context)
+        context = self._context(instruction)
         state = torch.as_tensor(np.asarray(obs["robot_obs"], dtype=np.float32), device=self.device).unsqueeze(0)
-        return self.head.predict(features, context, state)[0].float().cpu().numpy()
+        return self._predict(panel, context, state).cpu().numpy()
+
+    def _predict(self, panel, context, state):
+        features = self.backbone(self.backbone.encode(panel), context)
+        return self.head.predict(features, context, state)[0].float()
 
     def step(self, obs: dict, instruction: str) -> np.ndarray:
         if not self.queue:
