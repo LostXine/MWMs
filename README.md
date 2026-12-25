@@ -7,7 +7,7 @@ Stony Brook University
 
 *Click the preview above to watch the real-robot rollout video (Galaxea A1X pot placement and xArm7 apple pick-and-place): recorded camera views at 1× speed (top) and offline Motion Dreamer predictions of RGB, motion, and depth tiled across views (bottom).*
 
-[Project Page](https://lostxine.github.io/MWMs/) · [Checkpoints (Hugging Face)](https://huggingface.co/variante/MWMs-CALVIN)
+[Paper](https://arxiv.org/abs/2612.41448) · [Project Page](https://lostxine.github.io/MWMs/) · [Checkpoints (Hugging Face)](https://huggingface.co/variante/MWMs-CALVIN)
 
 Official implementation of **Motion World Models for Robot Control**, covering the CALVIN
 **Motion Dreamer** (Stage 1 multimodal video world model) and **Action Expert** (Stage 2 closed-loop policy,
