@@ -97,7 +97,11 @@ pre, code { font-family: var(--font-mono); }
 .author a { font-weight: 500; text-decoration-color: var(--paper-periwinkle); }
 .affiliations { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 18px; }
 .affiliations.meta { font-size: 0.75rem; margin: 24px 0 20px; }
-.hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+.hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; }
+.hero-badge { display: flex; justify-content: center; margin-bottom: 24px; }
+.hero-badge a { display: inline-flex; transition: transform var(--transition); }
+.hero-badge a:hover { transform: translateY(-1px); }
+.hero-badge img { height: 24px; width: auto; }
 .hero-link { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: var(--ink); color: var(--color-surface); font-size: 0.875rem; font-weight: 500; box-shadow: var(--shadow-sm); transition: background var(--transition), transform var(--transition), box-shadow var(--transition); }
 .hero-link:hover { background: var(--paper-blue-dark); color: var(--color-surface); text-decoration: none; transform: translateY(-1px); box-shadow: var(--shadow-md); }
 .hero-link i { font-size: 1rem; }
@@ -534,6 +538,12 @@ figure figcaption b, figure figcaption strong { color: var(--ink); }
   }
 }
 
+
+/* BibTeX */
+.bibtex-block { position: relative; padding: 20px 56px 20px 24px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); overflow-x: auto; }
+.bibtex-block pre { margin: 0; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.65; color: var(--ink); white-space: pre; }
+.copy-btn { position: absolute; top: 14px; right: 14px; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg-alt); color: var(--color-text-muted); transition: background var(--transition), color var(--transition), border-color var(--transition); }
+.copy-btn:hover { background: var(--color-surface-2); color: var(--paper-blue-dark); border-color: var(--paper-periwinkle); }
 
 /* Responsive refinements */
 .hsv-wheel-wrap { max-width: 220px; }
