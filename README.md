@@ -3,6 +3,8 @@
 **[Xiang Li](https://xxli.me/), [Yichi Zhang](https://scholar.google.com/citations?user=HOCyXzsAAAAJ&hl), [Kanchana Ranasinghe](https://kahnchana.github.io/), [Ryan Burgert](https://ryanndagreat.github.io/), [Michael S. Ryoo](http://michaelryoo.com/)**  
 Stony Brook University
 
+[![Papers with Code: #2 on CALVIN ABC→D](https://paperswithcode.co/api/v1/papers/2612.41448/leaderboard-badge.svg?eval=55222&live=1)](https://paperswithcode.co/api/v1/papers/2612.41448/leaderboard-badge-link?eval=55222)
+
 [![Real-robot rollouts: Galaxea A1X pot placement and xArm7 apple pick and place](https://lostxine.github.io/MWMs/assets/xarm/hero_a1x_xarm_merged.jpg)](https://lostxine.github.io/MWMs/assets/xarm/hero_a1x_xarm_merged.mp4)
 
 *Click the preview above to watch the real-robot rollout video (Galaxea A1X pot placement and xArm7 apple pick-and-place): recorded camera views at 1× speed (top) and offline Motion Dreamer predictions of RGB, motion, and depth tiled across views (bottom).*
@@ -264,11 +266,13 @@ the config.
 If you find this code useful in your research, please cite:
 
 ```bibtex
-@inproceedings{li2026motion,
+@article{li2026motion,
   title={Motion World Models for Robot Control},
   author={Li, Xiang and Zhang, Yichi and Ranasinghe, Kanchana and Burgert, Ryan and Ryoo, Michael S.},
-  booktitle={Preprint},
-  year={2026}
+  journal={arXiv preprint arXiv:2612.41448},
+  year={2026},
+  eprint={2612.41448},
+  archivePrefix={arXiv}
 }
 ```
 
